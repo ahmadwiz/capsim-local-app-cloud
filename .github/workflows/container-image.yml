@@ -1,0 +1,50 @@
+name: Build CAPSIM container
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out application
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build and test Docker image
+        id: image
+        shell: bash
+        run: |
+          set -euo pipefail
+          capsim_image="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}"
+          docker build --pull \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --tag "$capsim_image" .
+          docker run --rm "$capsim_image" npm test
+          printf 'image=%s\n' "$capsim_image" >> "$GITHUB_OUTPUT"
+
+      - name: Publish image to GitHub Container Registry
+        env:
+          CAPSIM_IMAGE: ${{ steps.image.outputs.image }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GHCR_USER" --password-stdin
+          docker push "$CAPSIM_IMAGE"
+          {
+            printf 'Image: `%s`\n\n' "$CAPSIM_IMAGE"
+            printf 'Before Azure deployment, set this container package visibility to Public in GitHub Packages.\n'
+            printf 'Azure Container Apps can then pull it without a GitHub token.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove registry login
+        if: always()
+        run: docker logout ghcr.io
