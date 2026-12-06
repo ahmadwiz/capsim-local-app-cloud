@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Faculty CMS</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/common.js"></script>
+    <script defer src="/faculty.js"></script>
+  </head>
+  <body>
+    <main>
+      <a href="/">Home</a>
+      <h1>Faculty CMS</h1>
+      <section>
+        <h2>Faculty login</h2>
+        <form id="login">
+          <input name="Username" value="faculty" required>
+          <input name="Password" type="password" value="faculty123" required>
+          <button>Login</button>
+        </form>
+      </section>
+      <div id="workspace" hidden>
+        <section>
+          <h2>Dashboard</h2>
+          <form id="project">
+            <input name="projectName" placeholder="Project name" required>
+            <input name="description" placeholder="Description">
+            <button>Create project</button>
+          </form>
+          <select id="projects">
+          </select>
+          <button id="load">Load selected project</button>
+          <button id="refresh">Refresh projects</button>
+          <pre id="details"></pre>
+        </section>
+        <section>
+          <h2>Configure project</h2>
+          <form id="skill">
+            <input name="skillName" placeholder="Skill name" required>
+            <input name="description" placeholder="Description">
+            <button>Add skill</button>
+          </form>
+          <form id="character">
+            <input name="characterName" placeholder="Character name" required>
+            <input name="jobTitle" placeholder="Job title" required>
+            <input name="description" placeholder="Description">
+            <button>Add character</button>
+          </form>
+          <form id="scenario">
+            <input name="title" placeholder="Question title" required>
+            <label>Character <select id="characters" name="senderCharacterId" required></select></label>
+            <textarea name="body" placeholder="Question text" required></textarea>
+            <button>Add question</button>
+          </form>
+          <form id="option">
+            <label>Question <select id="questions" required></select></label>
+            <label>Skill <select id="skills" name="skillId" required></select></label>
+            <input name="responseText" placeholder="Answer text" required>
+            <label>Next question (optional) <select id="branch" name="nextScenarioId"></select></label>
+            <button>Add answer</button>
+          </form>
+          <button id="inbox">Add selected question to inbox</button>
+          <button id="preview">Preview inbox</button>
+        </section>
+        <section>
+          <h2>Assign and publish</h2>
+          <form id="assign">
+            <input name="studentId" type="number" min="1" value="1" required>
+            <button>Assign student</button>
+          </form>
+          <button id="activate">Set active</button>
+          <button id="grades">View student results</button>
+          <button id="pdf">Download PDF</button>
+          <button id="xlsx">Download XLSX</button>
+        </section>
+        <section>
+          <h2>Additional faculty API testing</h2>
+          <p>Use the documented faculty paths to test edit/delete/copy, resources, gadgets, availability, feedback and other management routes.</p>
+          <form id="console">
+            <select name="method">
+              <option>GET</option>
+              <option>POST</option>
+              <option>PATCH</option>
+              <option>DELETE</option>
+            </select>
+            <input name="path" value="/api/v1/faculty/projects" size="45" required>
+            <textarea name="json" placeholder='JSON body, e.g. {"status":"draft"}'></textarea>
+            <label>Optional resource file <input name="file" type="file"></label>
+            <button>Send request</button>
+          </form>
+        </section>
+      </div>
+      <section>
+        <h2>API response</h2>
+        <pre id="output">Log in to begin.</pre>
+      </section>
+    </main>
+  </body>
+</html>

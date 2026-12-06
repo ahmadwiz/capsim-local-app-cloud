@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Client</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/common.js"></script>
+    <script defer src="/student.js"></script>
+  </head>
+  <body>
+    <main>
+      <a href="/">Home</a>
+      <h1>Student Client</h1>
+      <section>
+        <h2>Login</h2>
+        <form id="login">
+          <label>Username <input name="username" value="student" required></label>
+          <label>Password <input name="password" type="password" value="student123" required></label>
+          <button>Login</button>
+        </form>
+      </section>
+      <section>
+        <h2>Create a demo student</h2>
+        <form id="register">
+          <input name="fname" placeholder="First name" required>
+          <input name="lname" placeholder="Last name" required>
+          <input name="email" type="email" placeholder="Email" required>
+          <button>Create</button>
+        </form>
+        <p>New accounts use their email as username and the demo password student123.</p>
+      </section>
+      <section id="workspace" hidden>
+        <h2>Student profile</h2>
+        <form id="profile">
+          <input name="fname" required>
+          <input name="lname" required>
+          <input name="email" type="email" required>
+          <button>Save profile</button>
+        </form>
+        <h2>Assigned scenarios</h2>
+        <button id="refresh">Refresh scenarios</button>
+        <select id="scenarios">
+        </select>
+        <button id="start">Start / resume</button>
+        <h2>Question</h2>
+        <p id="question">Select a scenario.</p>
+        <div id="answers">
+        </div>
+        <button id="results" hidden>View results</button>
+        <p><img id="graphic" alt="Results score graphic" hidden></p>
+      </section>
+      <section>
+        <h2>API response</h2>
+        <pre id="output">Log in to begin.</pre>
+      </section>
+    </main>
+  </body>
+</html>
