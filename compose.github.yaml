@@ -1,0 +1,7 @@
+services:
+  capsim-app:
+    build:
+      context: https://github.com/ericjonnes/capsim-local-app.git#main
+    ports:
+      - "127.0.0.1:3000:3000"
+      
