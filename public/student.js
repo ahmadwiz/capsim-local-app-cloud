@@ -1,5 +1,18 @@
 let sid, scenarioId, attemptId, questionId;
 
+const requestedApiBase = new URLSearchParams(window.location.search).get('api');
+const initialApiBase = setStudentApiBase(requestedApiBase || window.location.origin);
+$('api-base').value = initialApiBase;
+$('api-status').textContent = `Using ${initialApiBase}`;
+
+$('api-settings').onsubmit = run(async e => {
+  const selectedApiBase = setStudentApiBase(values(e.target).apiBase);
+  sid = scenarioId = attemptId = questionId = undefined;
+  $('workspace').hidden = true;
+  $('api-status').textContent = `Using ${selectedApiBase}`;
+  show({ api_server: selectedApiBase, message: 'API server selected. Log in to continue.' });
+});
+
 async function refresh() {
   const assigned = await api(`/v1/students/${sid}/scenarios/`);
   const catalog = await api('/v1/scenarios/');
