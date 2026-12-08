@@ -1,11 +1,23 @@
 const $ = id => document.getElementById(id);
+let studentApiBase = '';
+
+function setStudentApiBase(value) {
+  const url = new URL(value || window.location.origin);
+  if (!['http:', 'https:'].includes(url.protocol)) throw new Error('API URL must use HTTP or HTTPS');
+  studentApiBase = url.origin === window.location.origin ? '' : url.origin;
+  return url.origin;
+}
+
+function apiUrl(path) {
+  return studentApiBase && path.startsWith('/v1/') ? studentApiBase + path : path;
+}
 
 async function api(path, method = 'GET', body, token) {
   const headers = {};
   if (token) headers.Authorization = `Bearer ${token}`;
   if (body !== undefined && !(body instanceof FormData)) headers['Content-Type'] = 'application/json';
   const res = await fetch(
-    path,
+    apiUrl(path),
     {
       method,
       headers,

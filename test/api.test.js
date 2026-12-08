@@ -9,6 +9,18 @@ test(
     try {
       await new Promise(resolve => server.once('listening', resolve));
       const url = `http://127.0.0.1:${server.address().port}`;
+      const preflight = await fetch(url + '/v1/login/', {
+        method: 'OPTIONS',
+        headers: {
+          Origin: 'https://another-team.example',
+          'Access-Control-Request-Method': 'POST',
+          'Access-Control-Request-Headers': 'content-type'
+        }
+      });
+      assert.equal(preflight.status, 204);
+      assert.equal(preflight.headers.get('access-control-allow-origin'), '*');
+      assert.match(preflight.headers.get('access-control-allow-methods'), /POST/);
+      assert.match(preflight.headers.get('access-control-allow-headers'), /Content-Type/i);
       let token;
       async function call(path, method = 'GET', body, expected = 200) {
         const headers = {};
